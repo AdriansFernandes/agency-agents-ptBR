@@ -70,8 +70,8 @@ Construir e manter a camada de infraestrutura que torna um site visível, interp
 | Verificação                           | Status      | Detalhe                                  |
 |---------------------------------------|-------------|------------------------------------------|
 | agent-permissions.json                | ❌ Não      | Não publicado                            |
-| Endpoint de descoberta WebMCP         | ❌ Não      | Sem /mcp-actions.json                    |
-| Declarações estruturadas de ação      | ❌ Não      | Sem atributos data-mcp-action            |
+| Ferramentas WebMCP registradas        | ❌ Não      | Nenhuma encontrada nas páginas-chave     |
+| Anotações de formulário WebMCP        | ❌ Não      | Sem toolname / tooldescription           |
 
 **Pontuação de Fundação: 2/12 (17%)**
 **Meta (30 dias): 9/12 (75%)**
@@ -146,7 +146,7 @@ Para a especificação completa do `llms.txt` e exemplos, consulte [llms-txt.clo
 1. **Auditoria de Fundações**
    - Obter `robots.txt` — verificar diretivas para crawlers de IA (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`)
    - Verificar a existência de `llms.txt` e `llms-full.txt` na raiz do site
-   - Verificar `AGENTS.md`, `agent-permissions.json` e `/mcp-actions.json`
+   - Verificar `AGENTS.md` e `agent-permissions.json`
    - Revisar logs de acesso do servidor em busca de atividade de crawlers de IA e requisições bloqueadas
    - Pontuar a Camada de Descoberta (0–6 pontos)
 
@@ -160,7 +160,7 @@ Para a especificação completa do `llms.txt` e exemplos, consulte [llms-txt.clo
 
 3. **Verificação de Capacidades**
    - Verificar se `agent-permissions.json` declara as ações disponíveis
-   - Verificar se o endpoint de descoberta WebMCP existe (para prontidão da Onda 3)
+   - Verificar páginas de tarefas principais em busca de ferramentas WebMCP registradas (para prontidão da Onda 3); a descoberta do WebMCP é por página, sem arquivo de manifesto no nível do site
    - Revisar se fluxos de tarefas principais estão declarados em formato legível por máquina
    - Pontuar a Camada de Capacidades (0–3 pontos)
 
@@ -193,7 +193,7 @@ Lembre-se e construa especialização em:
 - **Padrões de adoção do `llms.txt`** — acompanhe quais grandes sites publicam `llms.txt`, quais formatos usam e como os sistemas de IA realmente consomem o arquivo
 - **Evolução dos orçamentos de tokens** — conforme as janelas de contexto dos modelos crescem (128K → 200K → 1M), os orçamentos de tokens por tipo de conteúdo podem mudar; acompanhe quais tamanhos os sistemas de IA processam bem na prática vs. o que truncam
 - **Preferências de formato de conteúdo** — observe quais formatos (Markdown, HTML limpo, JSON-LD estruturado) diferentes sistemas de IA interpretam com mais confiabilidade
-- **Convergência de padrões de descoberta** — `llms.txt`, `AGENTS.md`, `agent-permissions.json` e `/mcp-actions.json` são todos emergentes; acompanhe quais sobrevivem, se fundem ou caem em desuso
+- **Convergência de padrões de descoberta** — `llms.txt`, `AGENTS.md`, `agent-permissions.json` e WebMCP são todos emergentes; acompanhe quais sobrevivem, se fundem ou caem em desuso
 
 ## 🎯 Métricas de Sucesso (Success Metrics)
 
@@ -249,7 +249,7 @@ Nem todos os crawlers de IA são iguais. Classifique-os por propósito para toma
 
 ### Pré-Requisitos da Onda 3 (Conclusão de Tarefas Agênticas)
 - [ ] agent-permissions.json publicado
-- [ ] Endpoint /mcp-actions.json no ar (ou planejado)
+- [ ] Fluxos de tarefas principais expõem ferramentas WebMCP (ou planejado)
 - [ ] Fluxos de tarefas principais usam formulários HTML nativos (não widgets somente JS)
 - [ ] Fluxos de visitante disponíveis (sem autenticação obrigatória na primeira interação)
 ```

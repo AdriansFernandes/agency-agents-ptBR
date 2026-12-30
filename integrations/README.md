@@ -21,6 +21,8 @@ ferramentas de codificação agêntica compatíveis.
 - **Osaurus** -- skills `SKILL.md` geradas em `osaurus/`
 - **[Hermes](hermes/README.md)** -- plugin lazy-router gerado em `hermes/`
 - **[DeepSeek Harness](#deepseek-harness)** — skills `SKILL.md` em `dsh/`, instaladas em `~/.dsh/skills/`
+- **[Trae](#trae)** — skills `SKILL.md` em `trae/`, instaladas em `~/.trae/skills/`
+- **[MiniMax Code](#minimax-code)** — skills `SKILL.md` em `mcode/`, instaladas em `~/.minimax/skills/`
 
 ## Instalação Rápida (Quick Install)
 
@@ -281,3 +283,35 @@ skills com escopo de projeto, execute o instalador a partir da raiz do seu proje
 ```
 
 Veja [dsh/README.md](dsh/README.md) para detalhes.
+
+---
+
+## Trae
+
+Cada agente se torna uma skill do Trae, `agency-<slug>/SKILL.md`,
+instalada em `~/.trae/skills/` (ou `~/.trae-cn/skills/` quando apenas `~/.trae-cn`
+existir). Para skills com escopo de projeto, execute o instalador pelo caminho completo a partir da
+raiz do seu projeto com `TRAE_SKILLS_DIR=.trae/skills`.
+
+```bash
+./scripts/convert.sh --tool trae
+./scripts/install.sh --tool trae
+```
+
+Veja [trae/README.md](trae/README.md) para detalhes.
+
+---
+
+## MiniMax Code
+
+Cada agente se torna uma skill do MiniMax Code, `agency-<slug>/SKILL.md`,
+instalada em `${MINIMAX_DATA_DIR:-~/.minimax}/skills/`. Para
+skills com escopo de projeto, execute o instalador pelo caminho completo a partir da raiz do seu projeto
+com `--path .minimax/skills`.
+
+```bash
+./scripts/convert.sh --tool mcode
+./scripts/install.sh --tool mcode
+```
+
+Veja [mcode/README.md](mcode/README.md) para detalhes.
