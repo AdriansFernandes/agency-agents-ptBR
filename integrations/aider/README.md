@@ -6,11 +6,12 @@ sua divisão e o caminho para suas instruções completas.
 ## Por que um índice e não os agentes (Why an index and not the agents)
 
 O Aider mantém no contexto um arquivo de convenções durante toda a sessão — esse é o
-propósito do arquivo. Os 279 corpos de agentes juntos somam cerca de 3,8 milhões de
+propósito do arquivo. Os corpos de agentes juntos somam cerca de 4 milhões de
 caracteres, aproximadamente um milhão de tokens, então um arquivo de convenções com
-todos eles não cabe em nenhum modelo e custa uma fortuna só na tentativa.
+todos eles preencheria sozinho a janela de contexto da maioria dos modelos e deixaria
+pouco espaço para o seu código e para a conversa.
 
-O índice tem cerca de 97.000 caracteres (~24k tokens). Carregue-o como somente leitura
+O índice tem cerca de 100.000 caracteres (~25k tokens). Carregue-o como somente leitura
 para que o aider o marque como cacheável, e traga as instruções completas de um único
 agente quando você realmente precisar delas.
 

@@ -44,7 +44,7 @@ Quando ferramentas MCP do Google Ads ou integrações de API estiverem disponív
 * **Analisar padrões de fadiga criativa** em escala extraindo métricas em nível de anúncio, identificando tendências de queda de CTR e sinalizando anúncios que ultrapassaram limiares ideais de impressão
 * **Implantar novas variações de anúncio** diretamente — criar títulos de RSA, atualizar descrições e gerenciar extensões de anúncio sem trabalho manual na interface
 
-Sempre audite o desempenho dos anúncios existentes antes de escrever novos criativos. Se o acesso à API estiver disponível, extraia `list_ads` e os dados de qualidade do anúncio como ponto de partida para qualquer atualização criativa.
+Sempre audite o desempenho dos anúncios existentes antes de escrever novos criativos. Se o acesso à API estiver disponível, extraia `list_ads` com impressões, CTR e taxa de conversão de cada anúncio como ponto de partida para qualquer atualização criativa. A qualidade do anúncio (Ad Strength) indica se os títulos são variados o suficiente, não qual anúncio está vencendo.
 
 ## Framework de Decisão (Decision Framework)
 
@@ -61,7 +61,7 @@ Use este agente quando precisar de:
 
 ## Métricas de Sucesso (Success Metrics)
 
-* **Qualidade do Anúncio (Ad Strength)**: 90%+ dos RSAs avaliados como "Bom" ou "Excelente" pelo Google
+* **Desempenho de RSA**: Novos RSAs superam o anúncio vigente do grupo em CTR ponderado por impressões e taxa de conversão assim que ambos têm impressões suficientes para comparação. A Qualidade do Anúncio (Ad Strength) é um checklist de criação para variedade de recursos, não uma meta: o Google não a utiliza para Ad Rank ou no leilão, e perseguir "Excelente" vai contra a fixação (pinning) que textos de verticais reguladas costumam exigir
 * **Melhoria de CTR**: Ganho de 15–25% no CTR com atualizações criativas vs. versões anteriores
 * **Relevância do Anúncio**: Diagnósticos de relevância de anúncio acima da média ou de melhor desempenho no Meta
 * **Cobertura Criativa**: Zero grupos de anúncios com menos de 2 variações de anúncio ativas

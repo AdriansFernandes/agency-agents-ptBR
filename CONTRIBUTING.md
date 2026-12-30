@@ -222,6 +222,9 @@ esses serviços forem essenciais para a função do agente. Nesse caso:
 3. **Não duplique a documentação do fornecedor** — referencie, não reproduza.
    O arquivo do agente deve parecer um agente, não um guia de primeiros passos
 4. **Prefira serviços com plano gratuito** para que os contribuidores possam testar o agente
+5. **Divulgue qualquer vínculo** — se você for dono, mantenedor, trabalhar para ou for pago
+   por um serviço mencionado pelo seu agente, mesmo opcional, informe isso na descrição
+   do PR. O vínculo por si só não prejudica o seu PR
 
 O teste: *este agente é para o usuário ou para o fornecedor?* Um agente que
 resolve o problema do usuário usando um serviço tem lugar aqui. Um guia de primeiros passos
@@ -243,7 +246,7 @@ O `tools.json` na raiz do repositório é a fonte única de verdade para o conju
 
 1. **`tools.json`** — adicione uma entrada com `id`, `label`, `kebab`, `format`, `installKind`, `dest`, além dos campos de detecção/versão/escopo e de exibição. **Reutilize um `format` existente** se os arquivos renderizados da sua ferramenta forem idênticos byte a byte aos de outra (por exemplo, ferramentas que consomem `SKILL.md` compartilham `"format": "skill-md"` — nenhum renderizador novo é necessário). Defina `installKind` como `per-agent`, `roster` ou `plugin`. Defina `icon` como `null` a menos que o [app](https://github.com/msitarzewski/agency-agents-app) tenha um SVG de marca para ela.
 2. **`scripts/convert.sh`** — adicione um `convert_<tool>()` (ou reutilize um renderizador de `format` compartilhado) e conecte-o à lista de ferramentas + `--help`.
-3. **`scripts/install.sh`** — adicione um `install_<tool>()` e registre-o em `ALL_TOOLS` + detecção/rotulagem + `--help`.
+3. **`scripts/install.sh`** — adicione um `install_<tool>()` e registre-o em `ALL_TOOLS` + detecção/rotulagem + `--help`. Escreva os arquivos com `install_file`, que preserva os arquivos dos próprios usuários, e não altere `predates_records`: ele lista apenas ferramentas que eram instaladas antes de o instalador manter registros.
 4. **`.gitignore`** — adicione uma regra para a saída gerada da sua ferramenta em `integrations/<tool>/`. **Este passo é obrigatório e fácil de esquecer.** Os arquivos convertidos de agente/skill são gerados localmente pelo `convert.sh` e **nunca são commitados** (veja "O que sempre vamos fechar" abaixo) — apenas `integrations/<tool>/README.md` é versionado. Siga o padrão de uma entrada existente por ferramenta.
 5. **`integrations/<tool>/README.md`** — uma documentação curta para a integração (toda ferramenta tem uma; é o único arquivo versionado no diretório da ferramenta).
 6. **Execute `./scripts/check-tools.sh`** — precisa passar. Ele confere o `tools.json` contra o `install.sh` e o `convert.sh` e aponta o que estiver faltando.

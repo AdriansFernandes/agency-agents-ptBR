@@ -7,7 +7,7 @@ de adicionar centenas de skills geradas em `skills.external_dirs`. O Hermes enxe
 superfície de ferramentas pequena e fixa na inicialização, enquanto o roster completo da Agency
 fica armazenado em disco em `data/agents.json` e é buscado/carregado de forma lazy.
 
-Quantidade de agentes gerados: 282
+Quantidade de agentes gerados: 284
 
 ## Ferramentas Expostas ao Hermes (Tools exposed to Hermes)
 

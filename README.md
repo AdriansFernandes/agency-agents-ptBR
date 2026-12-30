@@ -16,6 +16,12 @@
 >
 > **→ [Baixe a versão mais recente](https://github.com/msitarzewski/agency-agents-app/releases/latest) · [agencyagents.app](https://agencyagents.app)**
 
+### Mantenha a The Agency funcionando
+
+A The Agency é gratuita e licenciada sob MIT, mantida por [Michael Sitarzewski](https://github.com/msitarzewski) e uma comunidade de contribuidores. Patrocinadores ajudam a custear revisões, testes e as ferramentas por trás do projeto, junto com os outros projetos open source do Michael. **A meta é 30 patrocinadores mensais somando todos eles.**
+
+**[Torne-se um patrocinador](https://github.com/sponsors/msitarzewski)** · **Usa no trabalho?** [Coloque o logo da sua empresa aqui](SPONSORS.md).
+
 ---
 
 ## 🚀 O Que É Isto? (What Is This?)
@@ -68,7 +74,7 @@ Cada arquivo de agente contém:
 
 Navegue pelos agentes abaixo e copie/adapte os que você precisar!
 
-### Opção 4: Uso com outras ferramentas (GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Kimi Code, Codex, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness)
+### Opção 4: Uso com outras ferramentas (GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Kimi Code, Codex, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness, Trae, MiniMax Code)
 
 ```bash
 # Passo 1 -- gera os arquivos de integração de todas as ferramentas suportadas
@@ -92,6 +98,8 @@ Navegue pelos agentes abaixo e copie/adapte os que você precisar!
 ./scripts/install.sh --tool hermes
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
+./scripts/install.sh --tool trae
+./scripts/install.sh --tool mcode
 ```
 
 **Instale apenas os times que você precisa** (nem todo mundo quer todas as divisões):
@@ -193,6 +201,7 @@ Construindo o futuro, um commit por vez.
 | 📑 [Universal Document Compiler](engineering/engineering-universal-document-compiler.md) | ASTs de documentos agnósticas de schema, inferência de layout a partir do formato dos dados, publicação paginada | Compilar árvores YAML arbitrárias em propostas, especificações técnicas, dossiês executivos |
 | 🛠️ [ServiceNow Developer & Mentor](engineering/engineering-servicenow-developer-mentor.md) | Business Rules, Script Includes, GlideAjax, ACLs, Flow Designer | Desenvolvimento em ServiceNow e troubleshooting passo a passo de instâncias |
 | ⚡ [Electrical Engineer](engineering/engineering-electrical-engineer.md) | Energia DC em telecom, cabos, baterias, geradores, aterramento, proteção contra raios | Avaliações de energia em sites, revisão de BOQ e desenhos, regras de validação elétrica para plataformas de engenharia |
+| 🧮 [FEA & Abaqus Engineer](engineering/engineering-fea-abaqus-engineer.md) | Abaqus Standard/Explicit, scripts Python de modelagem, convergência de malha, V&V | Simulações estruturais e térmicas com estudos de convergência e resultados validados |
 
 ### 🎨 Divisão de Design (Design Division)
 
@@ -729,7 +738,7 @@ Cada agente é projetado com:
 
 ## 📊 Números (Stats)
 
-- 🎭 **Mais de 230 agentes especializados** em todas as divisões
+- 🎭 **284 agentes especializados** em todas as divisões
 - 📝 **Mais de 10.000 linhas** de personalidade, processo e exemplos de código
 - ⏱️ **Meses de iteração** a partir de uso no mundo real
 - 🌟 **Testados em batalha** em ambientes de produção
@@ -745,7 +754,7 @@ A The Agency funciona nativamente com o Claude Code e traz scripts de conversão
 
 - **[Claude Code](https://claude.ai/code)** — agentes `.md` nativos, sem necessidade de conversão → `~/.claude/agents/`
 - **[GitHub Copilot](https://github.com/copilot)** — agentes `.md` nativos, sem necessidade de conversão → `~/.github/agents/` + `~/.copilot/agents/`
-- **[Antigravity](https://github.com/google-gemini/antigravity)** — um `SKILL.md` por agente → `~/.gemini/config/skills/`
+- **[Antigravity](https://antigravity.google/)** — um `SKILL.md` por agente → `~/.gemini/config/skills/`
 - **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** -- arquivos de agente `.md` -> `~/.gemini/agents/`
 - **[OpenCode](https://opencode.ai)** — arquivos de agente `.md` → `.opencode/agents/`
 - **[Cursor](https://cursor.sh)** — arquivos de regra `.mdc` → `.cursor/rules/`
@@ -758,6 +767,8 @@ A The Agency funciona nativamente com o Claude Code e traz scripts de conversão
 - **Osaurus** -- skills `SKILL.md` -> `~/.osaurus/skills/`
 - **[Hermes](integrations/hermes/README.md)** -- plugin de lazy-router -> `~/.hermes/plugins/`
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** — skills `SKILL.md` → `~/.dsh/skills/` (usuário) ou `.dsh/skills/` (projeto)
+- **[Trae](https://www.trae.ai)** — skills `SKILL.md` → `~/.trae/skills/` (usuário) ou `.trae/skills/` (projeto)
+- **[MiniMax Code](https://code.minimax.io)** — skills `SKILL.md` → `~/.minimax/skills/` (usuário) ou `.minimax/skills/` (projeto)
 
 ---
 
@@ -818,6 +829,8 @@ O instalador varre seu sistema em busca das ferramentas instaladas, mostra uma i
 ```bash
 ./scripts/install.sh --no-interactive --tool all
 ```
+
+**Instalando novamente** — Arquivos alterados desde que o instalador os gravou são mantidos e reportados, não sobrescritos. Se um arquivo diferir e o instalador não tiver registro dele (por exemplo, de uma instalação mais antiga), ele salva uma cópia em `~/.local/state/agency-agents/backups/`, atualiza o arquivo e exibe como restaurar o seu. Um arquivo restaurado passa a ser mantido daí em diante. Para trocar um arquivo mantido pela versão atual da Agency, mova o seu para outro lugar e execute o instalador novamente. Para trocar todos os arquivos de uma ferramenta — por exemplo, após atualizá-los pelo app desktop — apague `~/.local/state/agency-agents/records/<tool>` e execute novamente: eles são salvos em backup primeiro. O Hermes é a exceção: a pasta do seu plugin é substituída por inteiro. Evite salvar esses arquivos enquanto uma instalação estiver em andamento: uma edição salva no exato momento em que um arquivo é substituído ainda pode ser perdida. Se duas instalações da mesma ferramenta se sobrepuserem, uma pode falhar; execute-a novamente.
 
 **Execuções mais rápidas (paralelas)** — Em máquinas multi-core, use `--parallel` para processar cada ferramenta em paralelo. A ordem da saída entre ferramentas não é determinística. Funciona tanto na instalação interativa quanto na não interativa: por exemplo, `./scripts/install.sh --interactive --parallel` (escolha as ferramentas e instale em paralelo) ou `./scripts/install.sh --no-interactive --parallel`. O número de jobs usa por padrão `nproc` (Linux), `sysctl -n hw.ncpu` (macOS) ou 4; sobrescreva com `--jobs N`.
 
@@ -1096,6 +1109,47 @@ Ative no DeepSeek Harness — invocável pelo usuário e pelo modelo por padrão
 Veja [integrations/dsh/README.md](integrations/dsh/README.md) para mais detalhes.
 </details>
 
+<details>
+<summary><strong>Trae</strong></summary>
+
+Cada agente se torna uma skill do Trae (`SKILL.md` com frontmatter Agent-Skills) em `~/.trae/skills/agency-<slug>/` (Trae CN: `~/.trae-cn/skills/`).
+
+```bash
+./scripts/convert.sh --tool trae
+./scripts/install.sh --tool trae
+```
+
+Instalação com escopo de projeto: execute a partir da raiz do seu projeto usando o caminho completo para a sua cópia deste repositório. O Trae carrega skills de projeto apenas de pastas em que você confia.
+```bash
+TRAE_SKILLS_DIR=.trae/skills /path/to/agency-agents/scripts/install.sh --tool trae
+```
+
+Veja [integrations/trae/README.md](integrations/trae/README.md) para detalhes.
+</details>
+
+<details>
+<summary><strong>MiniMax Code</strong></summary>
+
+Cada agente se torna uma skill do MiniMax Code (`SKILL.md` com frontmatter Agent-Skills) em `${MINIMAX_DATA_DIR:-$HOME/.minimax}/skills/agency-<slug>/`.
+
+```bash
+./scripts/convert.sh --tool mcode
+./scripts/install.sh --tool mcode
+```
+
+Instalação com escopo de projeto: execute a partir da raiz do seu projeto usando o caminho completo para a sua cópia deste repositório.
+```bash
+/path/to/agency-agents/scripts/install.sh --tool mcode --path .minimax/skills
+```
+
+Use um agente digitando `/` e o nome dele:
+```
+/agency-frontend-developer revise este componente React
+```
+
+Veja [integrations/mcode/README.md](integrations/mcode/README.md) para instalar menos agentes, usar pastas de dados personalizadas e mais detalhes.
+</details>
+
 ---
 
 ### Regerando após mudanças
@@ -1137,7 +1191,7 @@ Traduções e adaptações regionais mantidas pela comunidade. Elas são mantida
 | 🇸🇦 العربية (ar) | [@jnMetaCode](https://github.com/jnMetaCode) | [agency-agents-ar](https://github.com/jnMetaCode/agency-agents-ar) | 184 agentes upstream traduzidos; PRs para o mercado árabe são bem-vindos |
 | 🇰🇷 한국어 (ko) | [@jnMetaCode](https://github.com/jnMetaCode) | [agency-agents-ko](https://github.com/jnMetaCode/agency-agents-ko) | 184 agentes upstream totalmente traduzidos; PRs específicos da Coreia são bem-vindos |
 | 🇯🇵 日本語 (ja-JP) | [@sscodeai](https://github.com/sscodeai) | [agency-agents-ja](https://github.com/sscodeai/agency-agents-ja) | 281 agentes localizados para o Japão + 97 originais do mercado japonês + 27 workflows |
-| 🇻🇳 Tiếng Việt (vi-VN) | [@rodonguyen](https://github.com/rodonguyen) | [agency-agents](https://github.com/rodonguyen/agency-agents) | Localização inicial em vietnamita, focada no README, no quick start e nos docs mais usados |
+| 🇻🇳 Tiếng Việt (vi-VN) | [@rodonguyen](https://github.com/rodonguyen) | [agency-agents](https://github.com/rodonguyen/agency-agents) | README, guias de configuração e contribuição, exemplos de workflow e resumos em vietnamita para mais de 100 agentes. PRs são bem-vindos. |
 
 Quer adicionar uma tradução? Abra uma issue e vamos linká-la aqui.
 
@@ -1151,7 +1205,7 @@ Licença MIT - Use livremente, comercial ou pessoalmente. Atribuição é apreci
 
 ## 🙏 Agradecimentos (Acknowledgments)
 
-O que começou como uma thread no Reddit sobre especialização de agentes de IA cresceu e se tornou algo notável — **mais de 230 agentes em todas as divisões**, apoiados por uma comunidade de contribuidores do mundo inteiro. Cada agente neste repositório existe porque alguém se importou o suficiente para escrevê-lo, testá-lo e compartilhá-lo.
+O que começou como uma thread no Reddit sobre especialização de agentes de IA cresceu e se tornou algo notável — **284 agentes em todas as divisões**, apoiados por uma comunidade de contribuidores do mundo inteiro. Cada agente neste repositório existe porque alguém se importou o suficiente para escrevê-lo, testá-lo e compartilhá-lo.
 
 A todos que abriram um PR, registraram uma issue, iniciaram uma Discussion ou simplesmente testaram um agente e contaram o que funcionou — obrigado. Você é o motivo pelo qual a The Agency continua melhorando.
 
